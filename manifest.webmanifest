@@ -4,7 +4,7 @@
   "description": "Comunicação aberta para mototaxistas de Avaré: canais, push-to-talk, pedir corrida e entrega, pontos, alertas, manutenção e SOS. Código aberto MIT.",
   "lang": "pt-BR",
   "id": "./",
-  "start_url": "./?v=1",
+  "start_url": "./?v=2",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
