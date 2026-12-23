@@ -1,13 +1,14 @@
-const CACHE = "mototaxi-livre-v3-novo-apresentador";
+const CACHE = "mototaxi-livre-v4-atualiza-sozinho";
 const ASSETS = ["./", "index.html", "manifest.webmanifest",
-  "assets/icon-192.png", "assets/icon-512.png", "assets/icon-maskable-512.png",
-  "assets/apple-touch-icon.png", "assets/favicon-32.png", "assets/voz/apresentador-homem-v2.mp3", "assets/apresentador-mototaxista-v3.jpg"];
+  "assets/icon-v4-192.png", "assets/icon-v4-512.png", "assets/icon-v4-maskable-512.png",
+  "assets/apple-touch-icon-v4.png", "assets/favicon-v4-32.png", "assets/voz/apresentador-homem-v2.mp3", "assets/apresentador-mototaxista-v4.jpg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+self.addEventListener("message", e => { if (e.data === "SKIP_WAITING") self.skipWaiting(); });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
@@ -28,18 +29,18 @@ self.addEventListener("push", e => {
   const title = d.titulo || d.title || "🏍️ Mototáxi Livre";
   e.waitUntil(self.registration.showNotification(title, {
     body: d.corpo || d.body || "Novidade no ponto. Abre o Mototáxi Livre!",
-    icon: "assets/icon-512.png",
-    badge: "assets/icon-192.png",
+    icon: "assets/icon-v4-512.png",
+    badge: "assets/icon-v4-192.png",
     tag: "mototaxi-" + tipo,
     renotify: true,
     requireInteraction: tipo === "sos",
     vibrate: tipo === "sos" ? [500,150,500,150,800] : [350,120,350],
-    data: { url: d.url || "./?v=3" }
+    data: { url: d.url || "./?v=4" }
   }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
-  const url = (e.notification.data && e.notification.data.url) || "./?v=3";
+  const url = (e.notification.data && e.notification.data.url) || "./?v=4";
   e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
     for (const c of list) if ("focus" in c) return c.focus();
     return clients.openWindow(url);
