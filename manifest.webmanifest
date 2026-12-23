@@ -4,7 +4,7 @@
   "description": "Comunicação aberta para mototaxistas de Avaré: canais, push-to-talk, pedir corrida e entrega, pontos, alertas, manutenção e SOS. Código aberto MIT.",
   "lang": "pt-BR",
   "id": "./",
-  "start_url": "./?v=4",
+  "start_url": "./?v=5",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -12,19 +12,19 @@
   "theme_color": "#0b1220",
   "icons": [
     {
-      "src": "assets/icon-v4-192.png",
+      "src": "assets/icon-v5-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-v4-512.png",
+      "src": "assets/icon-v5-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-v4-maskable-512.png",
+      "src": "assets/icon-v5-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
