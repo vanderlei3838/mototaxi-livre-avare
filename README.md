@@ -2,13 +2,17 @@
 
 Aplicativo **gratuito e de código aberto (MIT)** para os mototaxistas de Avaré/SP.
 
-**Usar agora:** https://vanderlei3838.github.io/mototaxi-livre-avare/?v=1
+**Usar agora:** https://vanderlei3838.github.io/mototaxi-livre-avare/?v=5
 
 ## O que tem
 - Canais de rádio: Geral Avaré, Mototáxi, Entregas, Bairros, Centro, Noite e Socorro
 - Botão de falar (push-to-talk, até 30s) e texto em tempo real entre quem
   estiver online no mesmo canal (Supabase Realtime, plano gratuito)
 - Mensagens rápidas, apagar a própria mensagem com botão grande
+- 📸 Feed de fotos e vídeos: foto da câmera/galeria (comprimida no celular)
+  e vídeo curto da galeria (até 2,5 MB), legenda, canal/bairro, curtir,
+  comentar, apagar o seu, denunciar/esconder no aparelho — em tempo real
+  pra quem estiver online; sem histórico no servidor
 - Pedir corrida ou entrega pelo WhatsApp (origem, destino, localização no
   toque; preço combina direto, sem tabela inventada)
 - Pontos de mototáxi e apoio no mapa, cadastrar ponto, patrocinador em destaque
