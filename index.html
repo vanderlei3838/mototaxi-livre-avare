@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="Mototáxi Livre Avaré — Rádio dos Mototaxistas. Comunicação aberta para mototaxistas de Avaré: canais, push-to-talk, pedir corrida, pontos, alertas e SOS. Código aberto MIT.">
 <title>Mototáxi Livre Avaré — Rádio dos Mototaxistas</title>
-<link rel="manifest" href="manifest.webmanifest?v=4">
-<link rel="icon" href="assets/favicon-v4-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon-v4.png">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="icon" href="assets/favicon-v5-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-v5.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b1220;--card:#131e33;--card2:#182642;--line:#26365a;--txt:#f4f7ff;--mut:#9fb0d0;--amber:#ffb020;--amber2:#ff8a00;--teal:#19d3b4;--red:#ff4757;--green:#2ed573;--blue:#3b82f6}
@@ -71,8 +71,8 @@ label{font-size:12.5px;color:var(--mut);font-weight:700;display:block;margin:0 0
 .alert{border:1px solid var(--line);background:#0d1730;border-radius:16px;padding:13px;margin-bottom:10px}
 .alert .ttl{font-weight:900;font-size:15.5px}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,18,32,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
-nav .in{max-width:980px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-nav button{border:0;background:transparent;color:var(--mut);border-radius:14px;padding:8px 2px;font-size:11.5px;font-weight:800;cursor:pointer}
+nav .in{max-width:980px;margin:auto;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+nav button{border:0;background:transparent;color:var(--mut);border-radius:14px;padding:8px 1px;font-size:10.5px;font-weight:800;cursor:pointer}
 nav button .ic{display:block;font-size:22px;margin-bottom:2px}
 nav button.on{background:var(--card2);color:var(--amber)}
 nav button.sosBtn{color:#ff8b96}nav button.sosBtn.on{background:#3a0d14;color:#ff8b96}
@@ -119,19 +119,38 @@ a{color:var(--amber);font-weight:700}
 .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall 2.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
 @media(max-width:520px){.heroCard{align-items:flex-start}.heroAvatar{width:92px;height:122px}}
+
+/* feed fotos e vídeos */
+.post{border:1px solid var(--line);background:#0d1730;border-radius:18px;padding:13px;margin-bottom:14px}
+.post .phead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.post .pwho{color:var(--amber);font-weight:1000;font-size:15px}
+.post .pwhen{color:var(--mut);font-size:11.5px;margin-left:auto}
+.post .pcap{margin:8px 0;line-height:1.45;font-size:15px;word-break:break-word}
+.post img.pmedia,.post video.pmedia{display:block;width:100%;max-height:62vh;object-fit:contain;background:#000;border-radius:14px;border:1px solid var(--line)}
+.post .pacts{display:flex;gap:9px;margin-top:11px;flex-wrap:wrap}
+.post .pacts button{flex:1;min-width:104px;border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:13px;padding:13px 8px;font-size:15px;font-weight:900;cursor:pointer}
+.post .pacts button.liked{background:linear-gradient(145deg,#3a2c07,#2a2105);border-color:var(--amber);color:#ffd36b}
+.post .pacts button:active{transform:scale(.97)}
+.post .comments{margin-top:11px;display:flex;flex-direction:column;gap:7px}
+.post .comment{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.4;word-break:break-word}
+.post .comment b{color:var(--amber)}
+.post .comment .cwhen{color:var(--mut);font-size:10.5px;float:right;margin-left:8px}
+.post .cform{display:flex;gap:8px;margin-top:9px}
+.post .cform input{flex:1;min-width:0}
+#feedPreview img,#feedPreview video{display:block;width:100%;max-height:46vh;object-fit:contain;background:#000;border-radius:14px;border:2px solid var(--amber);margin-top:10px}
 code{background:#0d1730;border:1px solid var(--line);padding:2px 7px;border-radius:7px;color:#ffd36b}
 </style>
 </head>
 <body>
 <header><div class="top">
-<div class="logo"><img src="assets/apresentador-mototaxista-v4.jpg" alt="Apresentador mototaxista"></div>
+<div class="logo"><img src="assets/apresentador-mototaxista-v5.jpg" alt="Apresentador mototaxista"></div>
 <div><h1>Mototáxi <span>Livre</span></h1><div class="sub">🏍️ Rádio dos Mototaxistas de Avaré • código aberto</div></div>
 <div class="spacer"></div>
 <span class="pill"><span class="dot off" id="netDot"></span><span id="netTxt">conectando…</span></span>
 </div></header>
 
 <main>
-<div class="card heroCard"><div class="scan"></div><img class="heroAvatar" src="assets/apresentador-mototaxista-v4.jpg" alt="Apresentador mototaxista"><div><h2>🏍️ Mototáxi Livre Avaré</h2><p class="mut">Rádio aberto dos <b>mototaxistas de Avaré</b>: canais por bairro e serviço, botão de falar, pedir corrida e entrega, pontos de mototáxi, alertas e SOS.</p><p class="mut"><b>Código aberto não é offline:</b> o código é livre pra ver e melhorar, mas falar com outro mototaxista precisa de internet, igual WhatsApp. Sem sinal, checklist da moto e diário de corridas continuam neste celular.</p><button class="btn" id="btnOuvir" style="width:100%">🔊 Ouvir o apresentador</button></div></div>
+<div class="card heroCard"><div class="scan"></div><img class="heroAvatar" src="assets/apresentador-mototaxista-v5.jpg" alt="Apresentador mototaxista"><div><h2>🏍️ Mototáxi Livre Avaré</h2><p class="mut">Rádio aberto dos <b>mototaxistas de Avaré</b>: canais por bairro e serviço, botão de falar, pedir corrida e entrega, pontos de mototáxi, alertas e SOS.</p><p class="mut"><b>Código aberto não é offline:</b> o código é livre pra ver e melhorar, mas falar com outro mototaxista precisa de internet, igual WhatsApp. Sem sinal, checklist da moto e diário de corridas continuam neste celular.</p><button class="btn" id="btnOuvir" style="width:100%">🔊 Ouvir o apresentador</button></div></div>
 <div class="card" id="downloadCard" style="border-color:#14532d">
 <button id="btnDownload">⬇️ Baixar o aplicativo</button>
 <p class="mut" style="margin:10px 2px 0;text-align:center">Grátis. Coloca o ícone do Mototáxi Livre na tela inicial do seu celular pra abrir igual aplicativo. Não é da Play Store.</p>
@@ -193,6 +212,37 @@ code{background:#0d1730;border:1px solid var(--line);padding:2px 7px;border-radi
 </div>
 </section>
 
+
+<!-- FOTOS E VÍDEOS -->
+<section class="view" id="v-fotos">
+<div class="card" style="border:2px solid var(--amber)">
+<h2>📸 Fotos e vídeos da turma</h2>
+<p class="mut">Posta foto do ponto, da moto, do bairro ou vídeo curto pra turma online ver <b>na hora</b>. A câmera/galeria só é pedida quando você toca num botão aqui embaixo — nada é pedido na abertura do app.</p>
+<div class="grid g3">
+<button class="btn" id="feedBtnCamera" type="button">📷 Tirar foto</button>
+<button class="btn teal" id="feedBtnFoto" type="button">🖼️ Foto da galeria</button>
+<button class="btn ghost" id="feedBtnVideo" type="button">🎥 Vídeo da galeria</button>
+</div>
+<input type="file" id="feedFileCamera" accept="image/*" capture="environment" hidden>
+<input type="file" id="feedFileFoto" accept="image/*" hidden>
+<input type="file" id="feedFileVideo" accept="video/*" hidden>
+<div id="feedPreview"></div>
+<p class="mut" id="feedMediaStatus" style="margin-top:10px">Nenhuma foto ou vídeo escolhido ainda.</p>
+<div class="grid g2" style="margin-top:10px">
+<div class="field"><label>Seu apelido</label><input id="feedApelido" maxlength="40" placeholder="Ex.: Vanderlei do Centro"></div>
+<div class="field"><label>Canal / bairro</label><select id="feedCanal"></select></div>
+</div>
+<div class="field"><label>Legenda</label><textarea id="feedLegenda" rows="2" maxlength="300" placeholder="Ex.: Ponto do Centro agora, movimento bom 🏍️"></textarea></div>
+<button class="btn" id="feedPublish" style="width:100%;font-size:17px;padding:16px">📣 Postar pra turma</button>
+<p class="mut" style="margin-top:10px"><b>Limites honestos:</b> a foto é comprimida no celular antes de enviar. Vídeo só curto, até <b>2,5 MB</b> (uns 10–20 segundos, depende da qualidade) — vídeo maior que isso o app avisa e pede um menor, sem travar. <b>Não tem histórico no servidor:</b> vê na hora quem estiver online; o que chegou fica salvo no aparelho de quem recebeu. Quem abrir depois pode não ver as postagens antigas.</p>
+</div>
+<div class="card">
+<h3>🖼️ Feed da turma</h3>
+<div class="field"><label>Mostrar</label><select id="feedFilter"></select></div>
+<div id="feedList"></div>
+</div>
+</section>
+
 <!-- ALERTAS -->
 <section class="view" id="v-alertas">
 <div class="card">
@@ -226,7 +276,7 @@ code{background:#0d1730;border:1px solid var(--line);padding:2px 7px;border-radi
 </div>
 <p class="mut" id="geoTxt" style="margin-top:10px"></p>
 <div class="sponsor" id="sponsorExemplo">
-<img class="hero" src="assets/apresentador-mototaxista-v4.jpg" alt="Apresentador mototaxista do Mototáxi Livre Avaré">
+<img class="hero" src="assets/apresentador-mototaxista-v5.jpg" alt="Apresentador mototaxista do Mototáxi Livre Avaré">
 <div class="ribbon">⭐ PATROCINADOR — EXEMPLO</div>
 <div class="seal">🏆 Destaque</div>
 <div class="body">
@@ -365,7 +415,7 @@ code{background:#0d1730;border:1px solid var(--line);padding:2px 7px;border-radi
 <h2>💻 Código aberto</h2>
 <p class="mut">O Mototáxi Livre Avaré é <b>software livre</b>, licença <b>MIT</b>: qualquer um pode ver, usar, copiar e melhorar o código, de graça, pra sempre.</p>
 <p class="mut">Código-fonte: <a href="https://github.com/vanderlei3838/mototaxi-livre-avare" target="_blank" rel="noopener">github.com/vanderlei3838/mototaxi-livre-avare</a></p>
-<p class="mut"><b>Servidor ligado ✅</b> As mensagens, áudios e alertas viajam em tempo real entre os celulares pelo Supabase Realtime (plano gratuito, sem cartão). Sendo honesto: <b>não tem histórico no servidor</b> — só recebe quem estiver online no canal na hora; o que você viu fica salvo no seu celular. Sem cadastro e sem senha: o apelido é livre, então confere quem tá falando. O código do servidor próprio (pra rodar independente) está na pasta <code>servidor/</code> do repositório.</p>
+<p class="mut"><b>Servidor ligado ✅</b> As mensagens, áudios, alertas, fotos e vídeos curtos viajam em tempo real entre os celulares pelo Supabase Realtime (plano gratuito, sem cartão). Sendo honesto: <b>não tem histórico no servidor</b> — só recebe quem estiver online no canal na hora; o que você viu fica salvo no seu celular. Sem cadastro e sem senha: o apelido é livre, então confere quem tá falando. O código do servidor próprio (pra rodar independente) está na pasta <code>servidor/</code> do repositório.</p>
 <button class="btn" id="btnInstall" style="width:100%">📲 Instalar aplicativo</button>
 </div>
 </section>
@@ -373,6 +423,7 @@ code{background:#0d1730;border:1px solid var(--line);padding:2px 7px;border-radi
 
 <nav><div class="in">
 <button data-v="radio" class="on"><span class="ic">📻</span>Rádio</button>
+<button data-v="fotos"><span class="ic">📸</span>Fotos</button>
 <button data-v="alertas"><span class="ic">⚠️</span>Alertas</button>
 <button data-v="mapa"><span class="ic">🗺️</span>Mapa</button>
 <button data-v="sos" class="sosBtn"><span class="ic">🆘</span>SOS</button>
@@ -695,10 +746,10 @@ $("btnInstall").onclick=baixarApp;
 if("serviceWorker" in navigator){
   let recarregou=false;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
-    if(recarregou||sessionStorage.getItem("mototaxi-v4-recarregou"))return;
-    recarregou=true;sessionStorage.setItem("mototaxi-v4-recarregou","1");location.reload();
+    if(recarregou||sessionStorage.getItem("mototaxi-v5-recarregou"))return;
+    recarregou=true;sessionStorage.setItem("mototaxi-v5-recarregou","1");location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=4",{updateViaCache:"none"}).then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=5",{updateViaCache:"none"}).then(reg=>{
     reg.update().catch(()=>{});
     if(reg.waiting)reg.waiting.postMessage("SKIP_WAITING");
     reg.addEventListener("updatefound",()=>{
@@ -709,6 +760,358 @@ if("serviceWorker" in navigator){
     });
   }).catch(()=>{});
 }
+
+
+
+/* ===== feed de fotos e vídeos (v5) =====
+   Foto comprimida no celular; vídeo curto até 2,5 MB. A mídia viaja em
+   pedaços (chunks) pelo broadcast pra não estourar o limite de tamanho
+   de cada mensagem do realtime. Sem histórico no servidor: só quem
+   estiver online recebe na hora; o que chegou fica salvo neste aparelho. */
+const FEED_VIDEO_MAX=2500000;          /* bytes do arquivo de vídeo */
+const FEED_PHOTO_TARGET=130000;        /* bytes alvo da foto comprimida */
+const FEED_CHUNK=24000;                /* caracteres base64 por pedaço */
+const FEED_MAX_CHUNKS=220;
+let feedPosts=store.get("feed",[]);
+if(!Array.isArray(feedPosts))feedPosts=[];
+let feedHidden=store.get("feedHidden",[]);
+if(!Array.isArray(feedHidden))feedHidden=[];
+let feedDeviceId=store.get("deviceId",null);
+if(!feedDeviceId){feedDeviceId=uid()+uid();store.set("deviceId",feedDeviceId)}
+let feedPending=null;                  /* {kind:'foto'|'video',dataUrl,size,label} */
+const feedIncoming={};                 /* id -> {meta,chunks:[],got,needTries} */
+const feedSent={};                     /* id -> {meta,chunks:[]} pra reenviar pedaço perdido */
+
+function feedCanalNome(c){const f=CHANNELS.find(x=>x[0]===c);return f?f[1]:c}
+function saveFeed(){
+ let list=feedPosts.slice(0,25);
+ while(list.length>1&&JSON.stringify(list).length>3600000)list=list.slice(0,-1);
+ feedPosts=list;
+ try{store.set("feed",feedPosts)}
+ catch(e){
+  while(feedPosts.length>1){feedPosts=feedPosts.slice(0,-1);
+   try{store.set("feed",feedPosts);return}catch(e2){}}
+  try{store.set("feed",[])}catch(e3){}
+ }
+}
+function feedStatus(t){const el=$("feedMediaStatus");if(el)el.textContent=t}
+function renderFeedPreview(){
+ const box=$("feedPreview");if(!box)return;
+ if(!feedPending){box.innerHTML="";return}
+ box.innerHTML=feedPending.kind==="foto"
+  ?`<img src="${feedPending.dataUrl}" alt="Foto escolhida pra postar">`
+  :`<video src="${feedPending.dataUrl}" controls playsinline preload="metadata"></video>`;
+}
+function compressPhoto(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+   try{
+    let w=img.naturalWidth,h=img.naturalHeight;
+    const maxDim=1080;
+    if(Math.max(w,h)>maxDim){const k=maxDim/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k)}
+    const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+    cv.getContext("2d").drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);
+    let q=0.82,data=cv.toDataURL("image/jpeg",q);
+    while(data.length>FEED_PHOTO_TARGET*1.37&&q>0.35){q-=0.12;data=cv.toDataURL("image/jpeg",q)}
+    if(data.length>FEED_PHOTO_TARGET*2.6){reject(new Error("foto grande demais mesmo comprimida"));return}
+    resolve(data);
+   }catch(e){URL.revokeObjectURL(url);reject(e)}
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("não consegui ler essa foto"))};
+  img.src=url;
+ });
+}
+function readAsDataUrl(file){
+ return new Promise((resolve,reject)=>{
+  const rd=new FileReader();
+  rd.onload=()=>resolve(rd.result);
+  rd.onerror=()=>reject(new Error("não consegui ler o arquivo"));
+  rd.readAsDataURL(file);
+ });
+}
+function videoDuration(file){
+ return new Promise(resolve=>{
+  const url=URL.createObjectURL(file);const v=document.createElement("video");
+  v.preload="metadata";
+  v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(url);resolve(isFinite(d)?d:null)};
+  v.onerror=()=>{URL.revokeObjectURL(url);resolve(null)};
+  v.src=url;
+ });
+}
+async function feedPickPhoto(file){
+ if(!file)return;
+ if(!/^image\//.test(file.type||"")){toast("Isso não é foto 🖼️");return}
+ feedStatus("Comprimindo a foto no celular…");
+ try{
+  const data=await compressPhoto(file);
+  const kb=Math.max(1,Math.round(data.length*0.75/1024));
+  feedPending={kind:"foto",dataUrl:data,size:kb*1024,label:"Foto pronta ("+kb+" KB depois de comprimir)"};
+  renderFeedPreview();
+  feedStatus("✅ "+feedPending.label+". Escreve a legenda e toca em Postar pra turma.");
+  beep(1040,.1);
+ }catch(e){
+  feedPending=null;renderFeedPreview();
+  feedStatus("⚠️ Não consegui preparar essa foto ("+e.message+"). Tenta outra foto JPG ou PNG da galeria.");
+  toast("⚠️ Foto não preparada — tenta outra");
+ }
+}
+async function feedPickVideo(file){
+ if(!file)return;
+ if(!/^video\//.test(file.type||"")){toast("Isso não é vídeo 🎥");return}
+ const mb=(file.size/1000000).toFixed(1).replace(".",",");
+ if(file.size>FEED_VIDEO_MAX){
+  feedPending=null;renderFeedPreview();
+  feedStatus("⚠️ Esse vídeo tem "+mb+" MB e o limite aqui é 2,5 MB (vídeo curto, uns 10–20 segundos). Ele NÃO foi postado e o app não travou. Grava um vídeo mais curto ou escolhe um menor na galeria e tenta de novo.");
+  toast("🎥 Vídeo grande demais — escolhe um menor");
+  return;
+ }
+ feedStatus("Preparando o vídeo…");
+ try{
+  const dur=await videoDuration(file);
+  const data=await readAsDataUrl(file);
+  feedPending={kind:"video",dataUrl:data,size:file.size,
+   label:"Vídeo pronto ("+mb+" MB"+(dur?", "+Math.round(dur)+"s":"")+")"};
+  renderFeedPreview();
+  feedStatus("✅ "+feedPending.label+". Escreve a legenda e toca em Postar pra turma. Quem estiver online recebe em alguns segundos.");
+  beep(1040,.1);
+ }catch(e){
+  feedPending=null;renderFeedPreview();
+  feedStatus("⚠️ Não consegui preparar esse vídeo. Tenta outro vídeo curto da galeria.");
+ }
+}
+function feedChunksOf(dataUrl){
+ const out=[];
+ for(let i=0;i<dataUrl.length;i+=FEED_CHUNK)out.push(dataUrl.slice(i,i+FEED_CHUNK));
+ return out;
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function feedSendPost(post){
+ const chunks=feedChunksOf(post.media);
+ const meta={id:post.id,who:post.who,canal:post.canal,legenda:post.legenda,ts:post.ts,
+             kind:post.kind,total:chunks.length,size:post.media.length};
+ feedSent[post.id]={meta:meta,chunks:chunks};
+ if(!broadcast(post.canal,"feed-post",meta)){
+  feedStatus("⚠️ Você está sem conexão com o servidor agora. A postagem ficou salva neste celular, mas a turma online só recebe quando a conexão voltar e você postar de novo.");
+  return false;
+ }
+ for(let i=0;i<chunks.length;i++){
+  broadcast(post.canal,"feed-chunk",{id:post.id,idx:i,data:chunks[i]});
+  if(i%4===3)await sleep(post.kind==="video"?28:18);
+ }
+ broadcast(post.canal,"feed-done",{id:post.id,total:chunks.length});
+ return true;
+}
+async function feedPublish(){
+ if(!feedPending){toast("Escolhe uma foto ou vídeo primeiro 📸");feedStatus("Toca em 📷 Tirar foto, 🖼️ Foto da galeria ou 🎥 Vídeo da galeria primeiro.");return}
+ const apelido=($("feedApelido").value||"").trim().slice(0,40);
+ if(apelido&&apelido!==profile.apelido){profile.apelido=apelido;store.set("profile",profile);$("pfApelido").value=apelido}
+ const post={id:uid(),who:myName(),canal:$("feedCanal").value||"geral",
+  legenda:($("feedLegenda").value||"").trim().slice(0,300),ts:Date.now(),
+  kind:feedPending.kind,media:feedPending.dataUrl,likes:{},comments:[],me:true};
+ feedPosts.unshift(post);saveFeed();renderFeed();
+ const kindTxt=post.kind==="foto"?"foto":"vídeo";
+ feedPending=null;renderFeedPreview();$("feedLegenda").value="";
+ feedStatus("📣 Postando "+kindTxt+" pra turma online…");
+ const ok=await feedSendPost(post);
+ if(ok){feedStatus("✅ "+(kindTxt==="foto"?"Foto":"Vídeo")+" postado no canal "+feedCanalNome(post.canal)+". Quem estiver online já está recebendo.");toast("📸 Postado pra turma!");beep(1180,.12)}
+}
+function feedFind(id){return feedPosts.find(p=>p.id===id)}
+function feedRequestMissing(id){
+ const inc=feedIncoming[id];if(!inc||!inc.meta)return;
+ const missing=[];
+ for(let i=0;i<inc.meta.total;i++)if(!inc.chunks[i])missing.push(i);
+ if(!missing.length)return;
+ if(inc.needTries>=3)return;
+ inc.needTries++;
+ broadcast(inc.meta.canal,"feed-need",{id:id,missing:missing.slice(0,60)});
+ setTimeout(()=>feedRequestMissing(id),3500);
+}
+function feedTryComplete(id){
+ const inc=feedIncoming[id];if(!inc||!inc.meta)return false;
+ if(inc.got<inc.meta.total)return false;
+ const media=inc.chunks.join("");
+ const okPrefix=inc.meta.kind==="foto"?media.startsWith("data:image/"):media.startsWith("data:video/");
+ delete feedIncoming[id];
+ if(!okPrefix||media.length>FEED_MAX_CHUNKS*FEED_CHUNK)return true;
+ let post=feedFind(id);
+ if(post){post.media=media;post.recebendo=false}
+ else{
+  post={id:id,who:inc.meta.who,canal:inc.meta.canal,legenda:inc.meta.legenda,ts:inc.meta.ts,
+        kind:inc.meta.kind,media:media,likes:inc.likes||{},comments:inc.comments||[],me:false};
+  feedPosts.unshift(post);
+ }
+ feedPosts.sort((a,b)=>b.ts-a.ts);
+ saveFeed();renderFeed();
+ toast((post.kind==="foto"?"📸 Foto nova":"🎥 Vídeo novo")+" de "+post.who+" no feed");
+ beep(980,.1);
+ return true;
+}
+function handleFeed(c,evName,p){
+ if(evName==="feed-post"){
+  const id=String(p.id||"");if(!id||feedFind(id)||feedHidden.includes(id))return;
+  const total=+p.total||0;
+  if(total<1||total>FEED_MAX_CHUNKS)return;
+  const kind=p.kind==="video"?"video":"foto";
+  feedIncoming[id]={meta:{id:id,who:String(p.who||"Mototaxista").slice(0,40),
+    canal:CHANNELS.some(x=>x[0]===p.canal)?p.canal:c,
+    legenda:String(p.legenda||"").slice(0,300),ts:+p.ts||Date.now(),kind:kind,total:total},
+   chunks:new Array(total),got:0,needTries:0,likes:{},comments:[]};
+  const post={id:id,who:feedIncoming[id].meta.who,canal:feedIncoming[id].meta.canal,
+   legenda:feedIncoming[id].meta.legenda,ts:feedIncoming[id].meta.ts,kind:kind,
+   media:null,recebendo:true,likes:{},comments:[],me:false};
+  feedPosts.unshift(post);renderFeed();
+  setTimeout(()=>{if(feedIncoming[id])feedRequestMissing(id)},6000);
+  return;
+ }
+ if(evName==="feed-chunk"){
+  const inc=feedIncoming[p.id];if(!inc)return;
+  const idx=+p.idx;
+  if(idx<0||idx>=inc.meta.total||typeof p.data!=="string"||p.data.length>FEED_CHUNK+64)return;
+  if(!inc.chunks[idx]){inc.chunks[idx]=p.data;inc.got++}
+  feedTryComplete(p.id);
+  return;
+ }
+ if(evName==="feed-done"){
+  if(!feedTryComplete(p.id))setTimeout(()=>feedRequestMissing(p.id),1200);
+  return;
+ }
+ if(evName==="feed-need"){
+  const sent=feedSent[p.id];if(!sent||!Array.isArray(p.missing))return;
+  p.missing.slice(0,60).forEach(i=>{
+   const idx=+i;
+   if(sent.chunks[idx])broadcast(sent.meta.canal,"feed-chunk",{id:p.id,idx:idx,data:sent.chunks[idx]});
+  });
+  broadcast(sent.meta.canal,"feed-done",{id:p.id,total:sent.chunks.length});
+  return;
+ }
+ if(evName==="feed-like"){
+  const post=feedFind(p.id);if(!post)return;
+  post.likes=post.likes||{};
+  if(p.on)post.likes[String(p.key||p.who||"x").slice(0,60)]=String(p.who||"Mototaxista").slice(0,40);
+  else delete post.likes[String(p.key||p.who||"x").slice(0,60)];
+  saveFeed();renderFeed();
+  return;
+ }
+ if(evName==="feed-comment"){
+  const post=feedFind(p.id);if(!post||!p.cid)return;
+  post.comments=post.comments||[];
+  if(post.comments.some(x=>x.id===p.cid))return;
+  post.comments.push({id:String(p.cid),who:String(p.who||"Mototaxista").slice(0,40),
+   body:String(p.body||"").slice(0,300),ts:+p.ts||Date.now(),me:false});
+  saveFeed();renderFeed();
+  return;
+ }
+ if(evName==="feed-delete"){
+  const antes=feedPosts.length;
+  feedPosts=feedPosts.filter(x=>x.id!==p.id);
+  delete feedIncoming[p.id];
+  if(feedPosts.length!==antes){saveFeed();renderFeed();toast("🗑️ Postagem apagada pelo autor")}
+  return;
+ }
+}
+function renderFeed(){
+ const box=$("feedList");if(!box)return;
+ const filtro=($("feedFilter")&&$("feedFilter").value)||"todos";
+ const list=feedPosts.filter(p=>!feedHidden.includes(p.id)&&(filtro==="todos"||p.canal===filtro));
+ if(!list.length){
+  box.innerHTML=`<p class="mut">Nenhuma foto ou vídeo aqui ainda. Posta a primeira do ponto 📸<br><br>Honesto: sem histórico no servidor — só aparece o que chegou neste celular enquanto você estava online, mais o que você mesmo postou.</p>`;
+  return;
+ }
+ box.innerHTML=list.map(p=>{
+  const likes=Object.keys(p.likes||{}).length;
+  const liked=!!(p.likes&&p.likes[feedDeviceId]);
+  const media=p.media
+   ?(p.kind==="foto"
+     ?`<img class="pmedia" src="${p.media}" alt="Foto postada por ${esc(p.who)}">`
+     :`<video class="pmedia" src="${p.media}" controls playsinline preload="metadata"></video>`)
+   :`<p class="mut">⏳ Recebendo ${p.kind==="foto"?"a foto":"o vídeo"} de ${esc(p.who)}… se não completar, quem postou precisa estar online.</p>`;
+  const comments=(p.comments||[]).map(cm=>
+   `<div class="comment"><span class="cwhen">${hora(cm.ts)}</span><b>${esc(cm.who)}:</b> ${esc(cm.body)}</div>`).join("");
+  return `<article class="post" data-post="${esc(p.id)}">
+   <div class="phead"><span class="pwho">🏍️ ${esc(p.who)}</span>
+   <span class="tag">${esc(feedCanalNome(p.canal))}</span>
+   <span class="pwhen">${new Date(p.ts).toLocaleDateString("pt-BR")} ${hora(p.ts)}</span></div>
+   ${p.legenda?`<div class="pcap">${esc(p.legenda)}</div>`:""}
+   ${media}
+   <div class="pacts">
+    <button type="button" class="${liked?"liked":""}" data-feed-like="${esc(p.id)}">❤️ Curtir (${likes})</button>
+    <button type="button" data-feed-focus="${esc(p.id)}">💬 Comentar (${(p.comments||[]).length})</button>
+   </div>
+   ${p.me
+     ?`<button type="button" class="delBtn" data-feed-del="${esc(p.id)}">🗑️ Apagar minha postagem</button>`
+     :`<button type="button" class="btn ghost small" style="width:100%;margin-top:9px" data-feed-report="${esc(p.id)}">🚩 Denunciar e esconder neste aparelho</button>`}
+   <div class="comments">${comments}</div>
+   <div class="cform">
+    <input data-feed-input="${esc(p.id)}" maxlength="300" placeholder="Escreve um comentário…">
+    <button type="button" class="btn small" data-feed-send="${esc(p.id)}">Enviar</button>
+   </div>
+  </article>`;
+ }).join("");
+}
+function feedToggleLike(id){
+ const post=feedFind(id);if(!post)return;
+ post.likes=post.likes||{};
+ const on=!post.likes[feedDeviceId];
+ if(on)post.likes[feedDeviceId]=myName();else delete post.likes[feedDeviceId];
+ saveFeed();renderFeed();beep(on?1180:760,.09);
+ broadcast(post.canal,"feed-like",{id:id,key:feedDeviceId,who:myName(),on:on});
+}
+function feedSendComment(id){
+ const input=document.querySelector(`[data-feed-input="${CSS.escape(id)}"]`);
+ const post=feedFind(id);if(!input||!post)return;
+ const body=input.value.trim();if(!body)return;
+ const cm={id:uid(),who:myName(),body:body.slice(0,300),ts:Date.now(),me:true};
+ post.comments=post.comments||[];post.comments.push(cm);
+ saveFeed();renderFeed();beep(980,.09);
+ broadcast(post.canal,"feed-comment",{id:id,cid:cm.id,who:cm.who,body:cm.body,ts:cm.ts});
+}
+function feedDeleteMine(id){
+ const post=feedFind(id);if(!post||!post.me)return;
+ if(!confirm("Apagar esta sua postagem pra turma online e neste celular? Quem estiver offline pode continuar com a cópia salva no aparelho dele."))return;
+ feedPosts=feedPosts.filter(x=>x.id!==id);
+ delete feedSent[id];
+ saveFeed();renderFeed();
+ broadcast(post.canal,"feed-delete",{id:id,who:myName()});
+ toast("🗑️ Postagem apagada");
+}
+function feedReportHide(id){
+ if(!confirm("Denunciar e esconder esta postagem neste aparelho? Ela some só aqui — sem servidor de moderação, quem apaga pra todo mundo é o autor."))return;
+ if(!feedHidden.includes(id))feedHidden.push(id);
+ store.set("feedHidden",feedHidden);
+ renderFeed();
+ toast("🚩 Escondida neste aparelho");
+}
+$("feedList").addEventListener("click",e=>{
+ const like=e.target.closest("[data-feed-like]");
+ if(like){feedToggleLike(like.dataset.feedLike);return}
+ const send=e.target.closest("[data-feed-send]");
+ if(send){feedSendComment(send.dataset.feedSend);return}
+ const del=e.target.closest("[data-feed-del]");
+ if(del){feedDeleteMine(del.dataset.feedDel);return}
+ const rep=e.target.closest("[data-feed-report]");
+ if(rep){feedReportHide(rep.dataset.feedReport);return}
+ const foc=e.target.closest("[data-feed-focus]");
+ if(foc){const i=document.querySelector(`[data-feed-input="${CSS.escape(foc.dataset.feedFocus)}"]`);if(i)i.focus()}
+});
+$("feedList").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&e.target.matches("[data-feed-input]"))feedSendComment(e.target.dataset.feedInput);
+});
+$("feedBtnCamera").onclick=()=>$("feedFileCamera").click();
+$("feedBtnFoto").onclick=()=>$("feedFileFoto").click();
+$("feedBtnVideo").onclick=()=>$("feedFileVideo").click();
+$("feedFileCamera").onchange=e=>{feedPickPhoto(e.target.files[0]);e.target.value=""};
+$("feedFileFoto").onchange=e=>{feedPickPhoto(e.target.files[0]);e.target.value=""};
+$("feedFileVideo").onchange=e=>{feedPickVideo(e.target.files[0]);e.target.value=""};
+$("feedPublish").onclick=feedPublish;
+$("feedCanal").innerHTML=CHANNELS.map(c=>`<option value="${c[0]}">${c[1]} — ${c[2]}</option>`).join("");
+$("feedCanal").value=canal;
+$("feedFilter").innerHTML=`<option value="todos">📸 Todos os canais / bairros</option>`+CHANNELS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join("");
+$("feedFilter").onchange=renderFeed;
+$("feedApelido").value=profile.apelido||"";
+renderFeed();
 
 
 /* ===== servidor de tempo real (Supabase Realtime, plano gratuito) =====
@@ -756,6 +1159,7 @@ function connectServer(){
   }
   if(m.event!=="broadcast"||!m.payload)return;
   const evName=m.payload.event,p=m.payload.payload||{};
+  if(evName&&evName.startsWith("feed-")){handleFeed(c,evName,p);return}
   if(evName==="msg"){
    if(!msgs[c])msgs[c]=[];
    if(p.id&&msgs[c].some(x=>x.id===p.id))return;
@@ -828,9 +1232,9 @@ function playAlertSound(tipo){
 }
 async function showLocalNotification(titulo,corpo,tipo){
  if(!("Notification" in window)||Notification.permission!=="granted")return false;
- const opts={body:corpo,icon:"assets/icon-v4-512.png",badge:"assets/icon-v4-192.png",
+ const opts={body:corpo,icon:"assets/icon-v5-512.png",badge:"assets/icon-v5-192.png",
   tag:"mototaxi-"+tipo,renotify:true,requireInteraction:tipo==="sos",
-  vibrate:tipo==="sos"?[500,150,500,150,800]:[350,120,350],data:{url:"./?v=4"}};
+  vibrate:tipo==="sos"?[500,150,500,150,800]:[350,120,350],data:{url:"./?v=5"}};
  try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(titulo,opts);return true}
  catch(e){try{new Notification(titulo,opts);return true}catch(e2){return false}}
 }
