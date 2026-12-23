@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b1220">
 <meta name="description" content="Mototáxi Livre Avaré — Rádio dos Mototaxistas. Comunicação aberta para mototaxistas de Avaré: canais, push-to-talk, pedir corrida, pontos, alertas e SOS. Código aberto MIT.">
 <title>Mototáxi Livre Avaré — Rádio dos Mototaxistas</title>
-<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="manifest" href="manifest.webmanifest?v=3">
 <link rel="icon" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
@@ -124,14 +124,14 @@ code{background:#0d1730;border:1px solid var(--line);padding:2px 7px;border-radi
 </head>
 <body>
 <header><div class="top">
-<div class="logo"><img src="assets/avatar-mototaxista.jpg" alt="Vanderlei mototaxista"></div>
+<div class="logo"><img src="assets/apresentador-mototaxista-v3.jpg" alt="Apresentador mototaxista"></div>
 <div><h1>Mototáxi <span>Livre</span></h1><div class="sub">🏍️ Rádio dos Mototaxistas de Avaré • código aberto</div></div>
 <div class="spacer"></div>
 <span class="pill"><span class="dot off" id="netDot"></span><span id="netTxt">conectando…</span></span>
 </div></header>
 
 <main>
-<div class="card heroCard"><div class="scan"></div><img class="heroAvatar" src="assets/avatar-mototaxista.jpg" alt="Vanderlei mototaxista, apresentador"><div><h2>🏍️ Mototáxi Livre Avaré</h2><p class="mut">Rádio aberto dos <b>mototaxistas de Avaré</b>: canais por bairro e serviço, botão de falar, pedir corrida e entrega, pontos de mototáxi, alertas e SOS.</p><p class="mut"><b>Código aberto não é offline:</b> o código é livre pra ver e melhorar, mas falar com outro mototaxista precisa de internet, igual WhatsApp. Sem sinal, checklist da moto e diário de corridas continuam neste celular.</p><button class="btn" id="btnOuvir" style="width:100%">🔊 Ouvir o apresentador</button></div></div>
+<div class="card heroCard"><div class="scan"></div><img class="heroAvatar" src="assets/apresentador-mototaxista-v3.jpg" alt="Apresentador mototaxista"><div><h2>🏍️ Mototáxi Livre Avaré</h2><p class="mut">Rádio aberto dos <b>mototaxistas de Avaré</b>: canais por bairro e serviço, botão de falar, pedir corrida e entrega, pontos de mototáxi, alertas e SOS.</p><p class="mut"><b>Código aberto não é offline:</b> o código é livre pra ver e melhorar, mas falar com outro mototaxista precisa de internet, igual WhatsApp. Sem sinal, checklist da moto e diário de corridas continuam neste celular.</p><button class="btn" id="btnOuvir" style="width:100%">🔊 Ouvir o apresentador</button></div></div>
 <div class="card" id="downloadCard" style="border-color:#14532d">
 <button id="btnDownload">⬇️ Baixar o aplicativo</button>
 <p class="mut" style="margin:10px 2px 0;text-align:center">Grátis. Coloca o ícone do Mototáxi Livre na tela inicial do seu celular pra abrir igual aplicativo. Não é da Play Store.</p>
@@ -226,7 +226,7 @@ code{background:#0d1730;border:1px solid var(--line);padding:2px 7px;border-radi
 </div>
 <p class="mut" id="geoTxt" style="margin-top:10px"></p>
 <div class="sponsor" id="sponsorExemplo">
-<img class="hero" src="assets/avatar-mototaxista.jpg" alt="Vanderlei mototaxista, apresentador do Mototáxi Livre Avaré">
+<img class="hero" src="assets/apresentador-mototaxista-v3.jpg" alt="Apresentador mototaxista do Mototáxi Livre Avaré">
 <div class="ribbon">⭐ PATROCINADOR — EXEMPLO</div>
 <div class="seal">🏆 Destaque</div>
 <div class="body">
@@ -692,7 +692,7 @@ async function baixarApp(){
 }
 $("btnDownload").onclick=baixarApp;
 $("btnInstall").onclick=baixarApp;
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=2").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
 
 
 /* ===== servidor de tempo real (Supabase Realtime, plano gratuito) =====
@@ -814,7 +814,7 @@ async function showLocalNotification(titulo,corpo,tipo){
  if(!("Notification" in window)||Notification.permission!=="granted")return false;
  const opts={body:corpo,icon:"assets/icon-512.png",badge:"assets/icon-192.png",
   tag:"mototaxi-"+tipo,renotify:true,requireInteraction:tipo==="sos",
-  vibrate:tipo==="sos"?[500,150,500,150,800]:[350,120,350],data:{url:"./?v=2"}};
+  vibrate:tipo==="sos"?[500,150,500,150,800]:[350,120,350],data:{url:"./?v=3"}};
  try{const reg=await navigator.serviceWorker.ready;await reg.showNotification(titulo,opts);return true}
  catch(e){try{new Notification(titulo,opts);return true}catch(e2){return false}}
 }
